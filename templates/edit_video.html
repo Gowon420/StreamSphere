@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Video - StreamSphere</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .edit-container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .edit-container h1 {
+            margin-bottom: 10px;
+        }
+
+        .edit-container p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .edit-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .edit-form input,
+        .edit-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .edit-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .edit-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .save-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .save-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .cancel-btn {
+            background: #e5e7eb;
+            color: #333;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+        }
+
+        .cancel-btn:hover {
+            background: #d1d5db;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">StreamSphere</div>
+
+        <div class="nav-actions">
+
+            <a href="{{ url_for('home') }}">Home</a>
+
+            <a href="{{ url_for('my_videos') }}">My Videos</a>
+
+            <a href="{{ url_for('upload') }}">
+                <button type="button" class="upload-btn">
+                    + Upload
+                </button>
+            </a>
+
+            <span class="welcome-user">
+                {{ current_user.name }}
+            </span>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button type="submit">Log Out</button>
+            </form>
+
+        </div>
+
+    </header>
+
+
+    <div class="edit-container">
+
+        <h1>Edit Video</h1>
+
+        <p>Update your video title and description below.</p>
+
+        <form method="POST"
+              action="{{ url_for('edit_video', video_id=video.id) }}"
+              class="edit-form">
+
+            <label for="title">Video Title</label>
+
+            <input
+                type="text"
+                id="title"
+                name="title"
+                value="{{ video.title }}"
+                required
+            >
+
+            <label for="description">Video Description</label>
+
+            <textarea
+                id="description"
+                name="description"
+            >{{ video.description or '' }}</textarea>
+
+            <div class="edit-buttons">
+
+                <button type="submit" class="save-btn">
+                    Save Changes
+                </button>
+
+                <a href="{{ url_for('my_videos') }}"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
